@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@600&family=VT323&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #10183a; }
+      canvas { position: absolute; inset: 0; width: 1200px; height: 630px; image-rendering: pixelated; }
+      .copy { position: relative; z-index: 1; padding: 72px 80px; color: #fff3cf; }
+      h1 { margin: 0; font: 600 92px/0.95 "Pixelify Sans", monospace; text-shadow: 6px 6px 0 #10183a; }
+      p { margin: 18px 0 0; font: 36px/1.1 VT323, monospace; text-shadow: 3px 3px 0 #10183a; }
+    </style>
+  </head>
+  <body>
+    <canvas id="sky" width="480" height="300"></canvas>
+    <div class="copy">
+      <h1>The Ninety Labs</h1>
+      <p>Kian and Jayden build software in New York City.</p>
+    </div>
+    <script>
+      const c = document.getElementById("sky");
+      const W = 480, H = 300, g = c.getContext("2d");
+      const pal = ["#10183a", "#17244f", "#213a70", "#345a92", "#6385a6", "#c49a88", "#f3a268", "#ffc673"].map((h) => [1, 3, 5].map((i) => parseInt(h.substr(i, 2), 16)));
+      const B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], im = g.createImageData(W, H);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const v = Math.pow(Math.min(1, y / 205), 1.35) * (pal.length - 1), i = Math.min(pal.length - 1, Math.floor(v) + ((v % 1) > (B[(y & 3) * 4 + (x & 3)] + 0.5) / 16 ? 1 : 0)), k = (y * W + x) * 4;
+        im.data[k] = pal[i][0]; im.data[k + 1] = pal[i][1]; im.data[k + 2] = pal[i][2]; im.data[k + 3] = 255;
+      }
+      g.putImageData(im, 0, 0);
+      let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647;
+      g.fillStyle = "#fff3cf"; for (let i = 0; i < 70; i++) g.fillRect(R() * W | 0, R() * 92 | 0, 1, 1);
+      const layer = (col, lit, base, lo, hi, p) => { let x = -4; while (x < W) { const w = 12 + R() * 20 | 0, h = lo + R() * (hi - lo) | 0, y = base - h; g.fillStyle = col; g.fillRect(x, y, w, H - y); if (R() > 0.6) g.fillRect(x + 3, y - 4, w - 6, 4); if (R() > 0.75) g.fillRect(x + (w >> 1), y - 12, 1, 12); g.fillStyle = lit; for (let a = y + 4; a < H; a += 5) for (let b = x + 2; b < x + w - 2; b += 4) if (R() < p) g.fillRect(b, a, 2, 2); x += w + (R() * 3 | 0); } };
+      layer("#4b6286", "#8fa3b4", 212, 26, 66, 0.10);
+      const deco = (cx, base, col, lit) => { g.fillStyle = col; [[34, 0, 58], [26, 58, 28], [18, 86, 16], [10, 102, 9], [4, 111, 9], [1, 120, 17]].forEach((q) => g.fillRect(cx - (q[0] >> 1), base - q[1] - q[2], q[0], q[2])); g.fillStyle = lit; for (let y = base - 82; y < base; y += 5) for (let x = cx - 11; x < cx + 11; x += 4) if (R() < 0.45) g.fillRect(x, y, 2, 3); };
+      deco(372, 226, "#2b3f6b", "#ffd98a");
+      layer("#22345f", "#ffcf7a", 236, 24, 74, 0.22);
+      const tower = (x, y) => { g.fillStyle = "#0c1230"; g.fillRect(x, y, 18, 14); g.fillRect(x + 2, y - 3, 14, 3); g.fillRect(x + 6, y - 6, 6, 3); [1, 8, 15].forEach((a) => g.fillRect(x + a, y + 14, 2, 14)); g.fillRect(x, y + 20, 18, 1); };
+      layer("#141d44", "#ffb45e", 262, 14, 46, 0.18);
+      tower(64, 196); tower(426, 204);
+    </script>
+  </body>
+</html>

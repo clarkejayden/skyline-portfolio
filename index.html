@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Ninety Labs</title>
+    <meta
+      name="description"
+      content="Kian Lakhani and Jayden Clarke build games, tools and football software in New York City."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content="The Ninety Labs" />
+    <meta
+      property="og:description"
+      content="Kian Lakhani and Jayden Clarke build games, tools and football software in New York City."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" src="/src/main.ts"></script>
+    <noscript>
+      <style>
+        .skeleton { display: none; }
+      </style>
+    </noscript>
+  </head>
+  <body class="is-loading">
+    <div class="skeleton" id="skeleton" aria-hidden="true">
+      <div class="skeleton-hero">
+        <span class="skeleton-line short"></span>
+        <span class="skeleton-line title"></span>
+        <span class="skeleton-line"></span>
+      </div>
+      <div class="skeleton-work">
+        <span class="skeleton-line title"></span>
+        <span class="skeleton-card"></span>
+        <div class="skeleton-grid">
+          <span class="skeleton-card"></span>
+          <span class="skeleton-card"></span>
+        </div>
+      </div>
+    </div>
+    <div class="city-stage" id="city-stage">
+      <canvas
+        id="city"
+        class="city"
+        role="img"
+        aria-label="A night view of the New York City skyline. Scroll to fly through the city, around the Manhattan Bridge, and past the Statue of Liberty."
+      ></canvas>
+      <div class="hero-fallback" aria-hidden="true"></div>
+      <p class="flight-caption" id="flight-caption" hidden></p>
+    </div>
+
+    <header class="top" id="topbar">
+      <a id="instagram" href="https://www.instagram.com/theninetylabs/"
+        >Instagram @theninetylabs</a
+      >
+      <nav aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#us">Us</a>
+        <a href="#guestbook">Notes</a>
+        <a href="#hello">Say hi</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-stage">
+        <div class="hero-copy">
+          <p class="eyebrow">New York City</p>
+          <h1>The Ninety Labs</h1>
+          <p class="hero-people" id="hero-people">Kian Lakhani and Jayden Clarke</p>
+          <p class="tagline" id="tagline">
+            Kian Lakhani and Jayden Clarke build games, tools and football
+            software in New York City.
+          </p>
+          <p class="scroll-hint" id="scroll-hint">Scroll to fly through the city.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="work" id="work">
+      <h2 id="work-heading">Things we built</h2>
+      <article class="card feature poster poster-simple">
+        <div class="clip-wrap">
+          <button
+            type="button"
+            class="clip"
+            aria-label="Play or pause the Match Insights Engine demo"
+          >
+            <video
+              src="/media/match.mp4"
+              poster="/media/match.jpg"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+              aria-label="Football match with score and stats graphics drawn on the footage"
+            ></video>
+            <span class="clip-mark" aria-hidden="true"></span>
+          </button>
+        </div>
+        <div class="copy">
+          <h3 id="match-title">Match Insights Engine</h3>
+          <p id="match-body">
+            AI that watches a synthetic football match on video, detects events
+            and draws graphics on the footage. It also writes audio description
+            for blind and low-vision fans.
+          </p>
+          <p class="note" id="match-note">
+            Built for the Microsoft x Premier League Inside the Game hackathon.
+          </p>
+          <div class="links">
+            <a id="match-demo" href="https://youtu.be/QPqH59TcP6I">Watch the demo</a>
+            <a id="match-code" href="https://github.com/KLKH7/the-ninety-labs"
+              >See the code</a
+            >
+          </div>
+        </div>
+      </article>
+
+      <div class="grid">
+        <article class="card poster poster-glass">
+          <button
+            type="button"
+            class="clip"
+            aria-label="Play or pause the Surfaced demo"
+          >
+            <video
+              src="/media/surfaced.mp4"
+              poster="/media/surfaced.jpg"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+              aria-label="Surfaced report showing how often AI recommends a restaurant"
+            ></video>
+            <span class="clip-mark" aria-hidden="true"></span>
+          </button>
+          <div class="copy">
+            <h3 id="surfaced-title">Surfaced</h3>
+            <p id="surfaced-body">
+              Shows local businesses what Google and ChatGPT say about them, who
+              gets picked instead, and what to change. Built with Kuljot Singh.
+            </p>
+            <p class="note" id="surfaced-note">
+              Won the Netlify track at EEG Hack. Finalist in five.
+            </p>
+            <div class="links">
+              <a id="surfaced-try" href="https://surfaced-5byo.netlify.app/"
+                >Try it</a
+              >
+              <a id="surfaced-code" href="https://github.com/clarkejayden/surfaced"
+                >See the code</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="card poster poster-bold">
+          <button
+            type="button"
+            class="clip"
+            aria-label="Play or pause the Columbillion demo"
+          >
+            <video
+              src="/media/columbillion.mp4"
+              poster="/media/columbillion.jpg"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+              aria-label="A cartoon rat climbing subway stairs as trivia answers score points"
+            ></video>
+            <span class="clip-mark" aria-hidden="true"></span>
+          </button>
+          <div class="copy">
+            <h3 id="columbillion-title">Columbillion</h3>
+            <p id="columbillion-body">
+              A daily Columbia trivia game. Rarer answers take a subway rat
+              higher, from the 116th St platform to the top of Low Library.
+            </p>
+            <div class="links">
+              <p class="placeholder" id="columbillion-link">[LINK TO THE GAME]</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="card poster poster-bubbly">
+          <button
+            type="button"
+            class="clip"
+            aria-label="Play or pause the Formula 1 Dashboard demo"
+          >
+            <video
+              src="/media/f1.mp4"
+              poster="/media/f1.jpg"
+              muted
+              loop
+              playsinline
+              autoplay
+              preload="metadata"
+              aria-label="Formula 1 dashboard with win probabilities and sector times"
+            ></video>
+            <span class="clip-mark" aria-hidden="true"></span>
+          </button>
+          <div class="copy">
+            <h3 id="f1-title">Formula 1 Dashboard</h3>
+            <p id="f1-body">
+              Race predictions and win probabilities for every round of the 2026
+              season, plus tyre wear, sector times and pit strategy.
+            </p>
+            <div class="links">
+              <a
+                id="f1-code"
+                href="https://github.com/clarkejayden/formula1-dashboard"
+                >See the code</a
+              >
+            </div>
+          </div>
+        </article>
+
+        <article class="card poster poster-mono">
+          <canvas
+            id="art"
+            class="art"
+            width="112"
+            height="63"
+            role="img"
+            aria-label="Pixel art of a match report with one line marked wrong"
+          ></canvas>
+          <div class="copy">
+            <h3 id="bench-title">Match Report Bench</h3>
+            <p id="bench-body">
+              Tests how often AI models make things up when they write a
+              football match report.
+            </p>
+            <div class="links">
+              <p class="placeholder" id="bench-link">
+                [LINK WHEN THE REPO IS PUBLIC]
+              </p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="landmark" id="bridge" aria-labelledby="bridge-heading">
+      <p class="eyebrow">East River</p>
+      <h2 id="bridge-heading">Manhattan Bridge</h2>
+    </section>
+
+    <section class="us" id="us">
+      <h2 id="players-heading">Two players</h2>
+      <div class="players">
+        <article class="player">
+          <canvas
+            id="kian-portrait"
+            width="48"
+            height="56"
+            role="img"
+            aria-label="8-bit portrait of Kian: wavy black hair, a big smile, a goatee and a blue football shirt"
+          ></canvas>
+          <div class="bio">
+            <h3 id="kian-name">Kian Lakhani</h3>
+            <p class="meta" id="kian-major">
+              Computer science, maths and philosophy at Columbia
+            </p>
+            <p class="role" id="kian-role">Builds software in New York City</p>
+            <p class="passion" id="kian-passion">Football, and Chelsea</p>
+            <p id="kian-bio">
+              From London. Studies computer science, maths and philosophy at
+              Columbia. Chelsea supporter.
+            </p>
+            <div class="links">
+              <a id="kian-github" href="https://github.com/KLKH7">GitHub</a>
+              <a id="kian-x" href="https://x.com/kian_lakhani">X</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="player">
+          <canvas
+            id="jayden-portrait"
+            width="48"
+            height="56"
+            role="img"
+            aria-label="8-bit portrait of Jayden: a big afro, glasses, a moustache and a red football shirt with a black, gold and green collar"
+          ></canvas>
+          <div class="bio">
+            <h3 id="jayden-name">Jayden Clarke</h3>
+            <p class="meta" id="jayden-major">
+              Computer science and maths at Columbia
+            </p>
+            <p class="role" id="jayden-role">Builds agents, models and web apps</p>
+            <p class="passion" id="jayden-passion">Football, and Liverpool</p>
+            <p id="jayden-bio">
+              From Jamaica. Studies computer science and maths at Columbia.
+              Builds agents, models and web apps. Liverpool supporter.
+            </p>
+            <div class="links">
+              <a id="jayden-github" href="https://github.com/clarkejayden"
+                >GitHub</a
+              >
+              <a
+                id="jayden-linkedin"
+                href="https://www.linkedin.com/in/jayden-clarke"
+                >LinkedIn</a
+              >
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="landmark" id="liberty" aria-labelledby="liberty-heading">
+      <p class="eyebrow">New York Harbor</p>
+      <h2 id="liberty-heading">Statue of Liberty</h2>
+    </section>
+
+    <section class="guestbook" id="guestbook">
+      <div class="guestbook-copy">
+        <h2 id="guestbook-heading">Leave a note</h2>
+        <p id="guestbook-body">
+          Pick an emoji, then tap the board to pin a sticky note.
+        </p>
+        <div class="emoji-row" id="emoji-row" role="toolbar" aria-label="Pick an emoji"></div>
+        <p class="guestbook-status" id="guestbook-status" aria-live="polite">
+          Notes stay on this device.
+        </p>
+      </div>
+      <div class="notes-stage">
+        <canvas
+          id="notes"
+          class="notes"
+          role="img"
+          aria-label="A 3D board of emoji sticky notes. Pick an emoji, then tap to leave a note. Drag a note to move it."
+        ></canvas>
+        <div class="notes-empty" id="notes-empty">
+          <p>The board is empty.</p>
+          <p>Pick an emoji, then tap the board to leave the first note.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="hello" id="hello">
+      <div class="footer-scene" aria-hidden="true">
+        <span class="footer-moon"></span>
+        <span class="footer-skyline"></span>
+      </div>
+      <div class="hello-copy">
+        <p class="footer-kicker">New York at night</p>
+        <h2 id="hello-heading">Got a game for us?</h2>
+        <a
+          class="footer-cta"
+          id="hello-cta"
+          href="https://www.instagram.com/theninetylabs/"
+          >Message us on Instagram</a
+        >
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#work">Work</a>
+          <a href="#us">Us</a>
+          <a href="#guestbook">Notes</a>
+          <a href="https://www.instagram.com/theninetylabs/">Instagram</a>
+        </nav>
+        <p class="footer-credit">
+          "Statue of Liberty" by
+          <a href="https://sketchfab.com/3d-models/statue-of-liberty-bronze-model-5b9aa58d51624f01b9009b52379bf18a">jerryfisher</a>,
+          licensed under
+          <a href="https://creativecommons.org/licenses/by/4.0/">CC Attribution 4.0</a>,
+          modified.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
